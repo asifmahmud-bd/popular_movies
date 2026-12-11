@@ -1,48 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movie Diary | Home</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link rel="stylesheet" href="./css/style.css">
-  <script src="./js/main.js" defer></script>
-  <script src="./js/search.js" defer></script>
-  <script src="./js/dom.js" defer></script>
-  <script src="./js/storage.js" defer></script>
-  <script src="./js/api.js" defer></script>
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Diary | Home</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/config.js" defer></script>
+    <script src="./js/api.js" defer></script>
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/dom.js" defer></script>
+    <script src="./js/search.js" defer></script>
+    <script src="./js/main.js" defer></script>
+  </head>
 
-<body class="bg-gray-100 min-h-screen">
+  <body class="bg-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-gray-900 text-white px-6 py-4">
+      <div
+        class="max-w-7xl mx-auto flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center"
+      >
+        <!-- Logo -->
+        <a href="./index.html" class="text-xl font-bold"> 🎬 Movie Diary </a>
 
-  <!-- Navigation -->
-  <nav class="bg-gray-900 text-white px-6 py-4">
-    <div class="max-w-7xl mx-auto flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
+        <!-- Navigation Links -->
+        <div class="flex gap-6">
+          <a
+            href="./index.html"
+            aria-current="page"
+            class="text-yellow-400 font-semibold"
+          >
+            Home
+          </a>
 
-      <!-- Logo -->
-      <a href="./index.html" class="text-xl font-bold">
-        🎬 Movie Diary
-      </a>
-
-      <!-- Navigation Links -->
-      <div class="flex gap-6">
-        <a href="./index.html" aria-current="page"
-           class="text-yellow-400 font-semibold">
-          Home
-        </a>
-
-        <a href="./journal.html"
-           class="hover:text-yellow-400 transition">
-          My Journal
-        </a>
+          <a href="./journal.html" class="hover:text-yellow-400 transition">
+            My Journal
+          </a>
+        </div>
       </div>
+    </nav>
 
-    </div>
-  </nav>
+    <main class="max-w-7xl mx-auto px-6 py-8">
+      <!-- Page heading -->
+      <h1 class="text-3xl font-bold mb-6">Popular Movies</h1>
 
-  <main>
-    <!-- Homepage content -->
-  </main>
+      <!-- Movie cards container -->
+      <section id="movie-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- JavaScript will insert movie cards here -->
+      </section>
 
-</body>
+      <!-- Loading message -->
+      <p id="loading-message" class="text-center my-6"></p>
+
+      <!-- Error message -->
+      <p id="error-message" class="text-red-500 text-center my-6">
+
+      </p>
+
+      <!-- Pagination -->
+      <div class="flex justify-center items-center gap-4 my-8">
+        <button id="prev-btn" class="px-4 py-2 bg-gray-700 text-white rounded-lg disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+          Previous
+        </button>
+
+        <span id="page-info" class="font-semibold"> Page 1 </span>
+        
+        <button id="next-btn" class="px-4 py-2 bg-blue-600 text-white rounded-lg disabled:opacity-40 disabled:cursor-not-allowed" >
+          Next
+        </button>
+      </div>
+    </main>
+  </body>
 </html>
