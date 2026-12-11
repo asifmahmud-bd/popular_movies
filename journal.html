@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Diary | My Journal</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Navigation -->
+  <nav class="bg-gray-900 text-white px-6 py-4">
+    <div class="max-w-7xl mx-auto flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
+
+      <!-- Logo -->
+      <a href="./index.html" class="text-xl font-bold">
+        🎬 Movie Diary
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="flex gap-6">
+        <a href="./index.html"
+           class="hover:text-yellow-400 transition">
+          Home
+        </a>
+
+        <a href="./journal.html" aria-current="page"
+           class="text-yellow-400 font-semibold">
+          My Journal
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-10">
+
+    <h1 class="text-3xl font-bold mb-3">
+      My Favourite Movies
+    </h1>
+
+    <p class="text-gray-600 mb-8">
+      Your personal collection of saved movies.
+    </p>
+
+    <!-- Empty State -->
+    <p id="empty-message" class="text-gray-500">
+      You haven't added any favourite movies yet.
+    </p>
+
+    <!-- Favourite Movies -->
+    <section>
+      <div id="journal-movies"
+           class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+        <!-- Favourite movies will be rendered dynamically using JavaScript -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript -->
+  <script src="./js/storage.js"></script>
+  <script src="./js/dom.js"></script>
+  <script src="./js/journal.js"></script>
+
+</body>
+</html>
